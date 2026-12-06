@@ -26,7 +26,8 @@ configuration for FRP Server.
 | Endpoints | `proxy`: control TCP 7000, proxy HTTP 8080 (main), and dashboard HTTP 7500 |
 | Service links | None |
 | Application build | Not buildable from application source |
-| Helm | chart `oci://registry-1.docker.io/wodby/frps`; version `0.2.1` |
+| Certificates | `server`: generated once for the primary route host, valid for 10 years |
+| Helm | chart `oci://registry-1.docker.io/wodby/frps`; version `0.3.0` |
 
 ## Use this service
 
@@ -36,6 +37,25 @@ Wodby stack.
 A service is a reusable component and does not deploy by itself. The stack
 defines its links, settings, versions, resources, and relationship to the rest
 of the application.
+
+## Server certificate
+
+FRP Server presents a TLS certificate that Wodby generates once per app
+service, together with its own certificate authority (CA). The certificate is
+issued for the host of the service's primary route and is kept across
+deployments, so clients can verify the server they connect to.
+
+To verify the server, give each FRP client the CA certificate and connect to
+the primary route host on the control port. The `FRPS_CA_CERT` environment
+variable of the service holds the CA certificate as base64-encoded PEM.
+
+- The certificate is valid for 10 years and is not renewed automatically.
+- It is generated for the primary route host at that moment. If the service has
+  no primary route then, or the host changes later, clients cannot verify the
+  server by that name.
+- Deleting the app service deletes the certificate. A new app service gets a
+  new certificate and CA, and clients that trust the old CA stop connecting.
+- Clients that do not verify the server keep working as before.
 
 ## Maintain a custom version
 
