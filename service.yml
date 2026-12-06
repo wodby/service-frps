@@ -11,8 +11,8 @@ labels:
 
 options:
 - version: '0.72'
-  tag: 0.72-r3
-  digest: sha256:0a4ccb59ec861c7a7435acb9928ed38c094b8d48e1711173b28a9d11509c5015
+  tag: 0.72-r4
+  digest: sha256:22db0c4a883f6a179ac93237dca312e6e30c1202ee4bcf5388c203e5f256281b
   default: true
 endpoints:
 - name: proxy
@@ -39,6 +39,28 @@ tokens:
   generate:
     regex: '[0-9a-z]{32}'
 
+# The certificate FRPS presents to clients. It is generated once, with its own
+# CA, for the host of the service's primary route, and kept across deployments.
+# Without it FRPS would generate a new certificate at every start, which
+# clients cannot verify.
+certs:
+- name: server
+  days: 3650
+  key:
+    type: rsa
+    length: 4096
+  dns:
+  - '{{service.primaryHost}}'
+  helm:
+    cert: tls.cert
+    key: tls.key
+
+env:
+# CA certificate of the server certificate, base64-encoded PEM. FRPS does not
+# read it: it is here for whoever configures the clients that verify the server.
+- name: FRPS_CA_CERT
+  value: '{{certs.server.caBase64}}'
+
 deployment:
   strategy: recreate
   minReady: 10s
@@ -49,7 +71,7 @@ helm:
   name: wodby
   source: oci://registry-1.docker.io/wodby/frps
   chart: oci://registry-1.docker.io/wodby/frps
-  version: 0.2.1
+  version: 0.3.0
   values:
   - name: auth.token
     value: '{{auth_token}}'
