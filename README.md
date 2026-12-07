@@ -20,7 +20,7 @@ configuration for FRP Server.
 | --- | --- |
 | Service name | `frps` |
 | Type | Application service |
-| Versions | `0.72` by default |
+| Versions | `0` (FRP 0.72) by default |
 | Workloads | `main` (Deployment, primary) |
 | Containers | `frps` using `wodby/frp` |
 | Endpoints | `proxy`: control TCP 7000, proxy HTTP 8080 (main), and dashboard HTTP 7500 |
@@ -67,6 +67,9 @@ variable of the service holds the CA certificate as base64-encoded PEM.
 Keep service, workload, container, endpoint, link, volume, config, and
 derivative names stable unless dependent stacks and app-level overrides are
 updated at the same time.
+
+The single `0` option follows the current FRP release; a new FRP release changes its
+image tag, not the option, so stacks that list it keep working.
 
 Validate the manifests with:
 
