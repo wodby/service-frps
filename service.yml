@@ -10,7 +10,9 @@ labels:
 - tunnel
 
 options:
-- version: '0.72'
+# One option for the maintained FRP line: a new FRP release changes the tag, not the option, so stacks and
+# environments keep working without a migration.
+- version: '0'
   tag: 0.72-r4
   digest: sha256:22db0c4a883f6a179ac93237dca312e6e30c1202ee4bcf5388c203e5f256281b
   default: true
