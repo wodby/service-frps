@@ -13,8 +13,8 @@ options:
 # One option for the maintained FRP line: a new FRP release changes the tag, not the option, so stacks and
 # environments keep working without a migration.
 - version: '0'
-  tag: 0-r4
-  digest: sha256:22db0c4a883f6a179ac93237dca312e6e30c1202ee4bcf5388c203e5f256281b
+  tag: 0-r5
+  digest: sha256:f1f09f397be2cc5dcaa6d7c42c1fa7b26a78cd75ff7af5f7f5fe77f26b0a935e
   default: true
 endpoints:
 - name: proxy
